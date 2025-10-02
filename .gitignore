@@ -1,0 +1,33 @@
+# Node modules
+node_modules/
+
+# Nuxt build / cache
+.nuxt/
+dist/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Dependency directories
+.pnp/
+.pnp.js
+
+# Environment files
+.env
+.env.*.local
+
+# Mac / Editor files
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# Tailwind / PostCSS cache (nếu có)
+*.css.map
+
+# Optional: lock files (nếu bạn muốn npm install fresh)
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
