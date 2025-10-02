@@ -1,9 +1,9 @@
-import { resolve } from 'node:path'
+// https://nuxt.com/docs/api/configuration/nuxt-config
+export default ({
+  compatibilityDate: "2025-07-15",
+  devtools: { enabled: true },
 
-export default {
-  ssr: true,
-
-  css: [resolve(process.cwd(), 'assets/css/tailwind.css')],
+  // css: ["./assets/css/tailwind.css"],
 
   postcss: {
     plugins: {
@@ -11,9 +11,6 @@ export default {
       autoprefixer: {},
     },
   },
-
-  compatibilityDate: '2025-07-15',
-  devtools: { enabled: true },
 
   modules: [
     "@nuxt/content",
@@ -26,14 +23,12 @@ export default {
 
   app: {
     head: {
-      title: 'WTech Homepage',
+      title: "WTech Homepage",
       meta: [
-        { name: 'description', content: 'Landing page Nuxt 4 + Tailwind' },
-        { name: 'viewport', content: 'width=device-width, initial-scale=1' }
+        { name: "description", content: "WTech Homepage" },
+        { name: "viewport", content: "width=device-width, initial-scale=1" },
       ],
-      link: [
-        { rel: 'icon', type: 'image/png', href: '/logo.png' }
-      ]
-    }
-  }
-}
+      link: [{ rel: "icon", type: "image/png", href: "/logo.png" }],
+    },
+  },
+});
