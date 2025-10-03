@@ -46,8 +46,8 @@
         <div 
           ref="service1"
           class="group relative opacity-0 transform translate-y-10"
-          @mouseenter="handleCardHover($event, 1)"
-          @mouseleave="handleCardLeave($event, 1)"
+          @mouseenter="handleCardHover($event)"
+          @mouseleave="handleCardLeave($event)"
         >
           <div class="bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/20 hover:bg-white/20 transition-all duration-500 h-full">
             <div class="relative mb-6">
@@ -56,10 +56,6 @@
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
                 </svg>
               </div>
-              <div 
-                ref="card3d1"
-                class="absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-300"
-              ></div>
             </div>
             <h3 class="text-2xl font-bold text-white mb-4">Web Development</h3>
             <p class="text-gray-300 mb-6 leading-relaxed">
@@ -97,8 +93,8 @@
         <div 
           ref="service2"
           class="group relative opacity-0 transform translate-y-10"
-          @mouseenter="handleCardHover($event, 2)"
-          @mouseleave="handleCardLeave($event, 2)"
+          @mouseenter="handleCardHover($event)"
+          @mouseleave="handleCardLeave($event)"
         >
           <div class="bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/20 hover:bg-white/20 transition-all duration-500 h-full">
             <div class="relative mb-6">
@@ -107,10 +103,6 @@
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
                 </svg>
               </div>
-              <div 
-                ref="card3d2"
-                class="absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-300"
-              ></div>
             </div>
             <h3 class="text-2xl font-bold text-white mb-4">Mobile Development</h3>
             <p class="text-gray-300 mb-6 leading-relaxed">
@@ -148,8 +140,8 @@
         <div 
           ref="service3"
           class="group relative opacity-0 transform translate-y-10"
-          @mouseenter="handleCardHover($event, 3)"
-          @mouseleave="handleCardLeave($event, 3)"
+          @mouseenter="handleCardHover($event)"
+          @mouseleave="handleCardLeave($event)"
         >
           <div class="bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/20 hover:bg-white/20 transition-all duration-500 h-full">
             <div class="relative mb-6">
@@ -158,10 +150,6 @@
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path>
                 </svg>
               </div>
-              <div 
-                ref="card3d3"
-                class="absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-300"
-              ></div>
             </div>
             <h3 class="text-2xl font-bold text-white mb-4">Cloud Solutions</h3>
             <p class="text-gray-300 mb-6 leading-relaxed">
@@ -199,8 +187,8 @@
         <div 
           ref="service4"
           class="group relative opacity-0 transform translate-y-10"
-          @mouseenter="handleCardHover($event, 4)"
-          @mouseleave="handleCardLeave($event, 4)"
+          @mouseenter="handleCardHover($event)"
+          @mouseleave="handleCardLeave($event)"
         >
           <div class="bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/20 hover:bg-white/20 transition-all duration-500 h-full">
             <div class="relative mb-6">
@@ -209,10 +197,6 @@
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
                 </svg>
               </div>
-              <div 
-                ref="card3d4"
-                class="absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-300"
-              ></div>
             </div>
             <h3 class="text-2xl font-bold text-white mb-4">AI & Machine Learning</h3>
             <p class="text-gray-300 mb-6 leading-relaxed">
@@ -250,8 +234,8 @@
         <div 
           ref="service5"
           class="group relative opacity-0 transform translate-y-10"
-          @mouseenter="handleCardHover($event, 5)"
-          @mouseleave="handleCardLeave($event, 5)"
+          @mouseenter="handleCardHover($event)"
+          @mouseleave="handleCardLeave($event)"
         >
           <div class="bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/20 hover:bg-white/20 transition-all duration-500 h-full">
             <div class="relative mb-6">
@@ -260,10 +244,6 @@
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
                 </svg>
               </div>
-              <div 
-                ref="card3d5"
-                class="absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-300"
-              ></div>
             </div>
             <h3 class="text-2xl font-bold text-white mb-4">Digital Marketing</h3>
             <p class="text-gray-300 mb-6 leading-relaxed">
@@ -301,8 +281,8 @@
         <div 
           ref="service6"
           class="group relative opacity-0 transform translate-y-10"
-          @mouseenter="handleCardHover($event, 6)"
-          @mouseleave="handleCardLeave($event, 6)"
+          @mouseenter="handleCardHover($event)"
+          @mouseleave="handleCardLeave($event)"
         >
           <div class="bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/20 hover:bg-white/20 transition-all duration-500 h-full">
             <div class="relative mb-6">
@@ -311,10 +291,6 @@
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
                 </svg>
               </div>
-              <div 
-                ref="card3d6"
-                class="absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-300"
-              ></div>
             </div>
             <h3 class="text-2xl font-bold text-white mb-4">Cybersecurity</h3>
             <p class="text-gray-300 mb-6 leading-relaxed">
@@ -378,12 +354,6 @@ const service3 = ref(null)
 const service4 = ref(null)
 const service5 = ref(null)
 const service6 = ref(null)
-const card3d1 = ref(null)
-const card3d2 = ref(null)
-const card3d3 = ref(null)
-const card3d4 = ref(null)
-const card3d5 = ref(null)
-const card3d6 = ref(null)
 const ctaSection = ref(null)
 
 let particlesScene, particlesCamera, particlesRenderer, particles, animationId
@@ -435,13 +405,7 @@ const initParticles = () => {
   animate()
 }
 
-const handleCardHover = (event, cardNumber) => {
-  const card3dRef = eval(`card3d${cardNumber}`)
-  if (card3dRef.value) {
-    card3dRef.value.style.opacity = '0.1'
-    card3dRef.value.style.background = 'linear-gradient(45deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05))'
-  }
-  
+const handleCardHover = (event) => {
   // Add 3D tilt effect
   const rect = event.currentTarget.getBoundingClientRect()
   const x = event.clientX - rect.left
@@ -456,12 +420,7 @@ const handleCardHover = (event, cardNumber) => {
   event.currentTarget.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(10px)`
 }
 
-const handleCardLeave = (event, cardNumber) => {
-  const card3dRef = eval(`card3d${cardNumber}`)
-  if (card3dRef.value) {
-    card3dRef.value.style.opacity = '0'
-  }
-  
+const handleCardLeave = (event) => {
   event.currentTarget.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0px)'
 }
 

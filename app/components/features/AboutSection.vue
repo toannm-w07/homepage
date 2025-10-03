@@ -1,7 +1,5 @@
 <template>
   <section class="py-20 relative overflow-hidden">
-    <!-- Background 3D Elements -->
-    <div ref="threeContainer" class="absolute inset-0 opacity-20"></div>
     
     <!-- Floating Geometric Shapes -->
     <div class="absolute inset-0 pointer-events-none">
@@ -101,9 +99,13 @@
         <!-- Right Side - 3D Interactive Element -->
         <div class="relative">
           <div 
-            ref="threeAboutContainer"
-            class="w-full h-96 rounded-2xl bg-gradient-to-br from-indigo-900/50 to-purple-900/50 backdrop-blur-md border border-white/20 opacity-0 transform scale-95"
-          ></div>
+            class="w-full h-96 rounded-2xl bg-gradient-to-br from-indigo-900/50 to-purple-900/50 backdrop-blur-md border border-white/20 opacity-0 transform scale-95 flex items-center justify-center"
+          >
+            <div class="text-center text-white/60">
+              <div class="text-6xl mb-4">🚀</div>
+              <p class="text-lg">Innovation in Motion</p>
+            </div>
+          </div>
           
           <!-- Floating Cards -->
           <div 
@@ -205,7 +207,6 @@ const stat1 = ref(null)
 const stat2 = ref(null)
 const stat3 = ref(null)
 const stat4 = ref(null)
-const threeAboutContainer = ref(null)
 const floatingCard1 = ref(null)
 const floatingCard2 = ref(null)
 const valuesTitle = ref(null)
@@ -213,61 +214,6 @@ const value1 = ref(null)
 const value2 = ref(null)
 const value3 = ref(null)
 
-const initAboutThreeJS = () => {
-  if (!window.THREE || !threeAboutContainer.value) return
-
-  const scene = new THREE.Scene()
-  const camera = new THREE.PerspectiveCamera(75, 400 / 400, 0.1, 1000)
-  const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true })
-  
-  renderer.setSize(400, 400)
-  renderer.setClearColor(0x000000, 0)
-  threeAboutContainer.value.appendChild(renderer.domElement)
-  
-  // Create floating cubes
-  const cubes = []
-  for (let i = 0; i < 8; i++) {
-    const geometry = new THREE.BoxGeometry(0.3, 0.3, 0.3)
-    const material = new THREE.MeshLambertMaterial({
-      color: new THREE.Color().setHSL(i / 8, 0.7, 0.6),
-      transparent: true,
-      opacity: 0.8
-    })
-    
-    const cube = new THREE.Mesh(geometry, material)
-    cube.position.x = (Math.random() - 0.5) * 4
-    cube.position.y = (Math.random() - 0.5) * 4
-    cube.position.z = (Math.random() - 0.5) * 4
-    
-    cubes.push(cube)
-    scene.add(cube)
-  }
-  
-  // Add lighting
-  const ambientLight = new THREE.AmbientLight(0x404040, 0.6)
-  scene.add(ambientLight)
-  
-  const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8)
-  directionalLight.position.set(1, 1, 1)
-  scene.add(directionalLight)
-  
-  camera.position.z = 5
-  
-  // Animation loop
-  const animate = () => {
-    requestAnimationFrame(animate)
-    
-    cubes.forEach((cube, index) => {
-      cube.rotation.x += 0.01
-      cube.rotation.y += 0.01
-      cube.position.y += Math.sin(Date.now() * 0.001 + index) * 0.002
-    })
-    
-    renderer.render(scene, camera)
-  }
-  
-  animate()
-}
 
 const animateElements = () => {
   const elements = [
@@ -278,7 +224,6 @@ const animateElements = () => {
     { ref: stat2, delay: 700 },
     { ref: stat3, delay: 800 },
     { ref: stat4, delay: 900 },
-    { ref: threeAboutContainer, delay: 500 },
     { ref: floatingCard1, delay: 1000 },
     { ref: floatingCard2, delay: 1100 },
     { ref: valuesTitle, delay: 1200 },
@@ -299,18 +244,8 @@ const animateElements = () => {
 }
 
 onMounted(() => {
-  // Wait for Three.js to load
-  const checkThreeJS = () => {
-    if (window.THREE) {
-      initAboutThreeJS()
-    } else {
-      setTimeout(checkThreeJS, 100)
-    }
-  }
-  
   setTimeout(() => {
     animateElements()
-    checkThreeJS()
   }, 500)
 })
 </script>

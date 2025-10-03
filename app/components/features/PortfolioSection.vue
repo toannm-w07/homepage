@@ -68,12 +68,8 @@
           data-category="Web Development"
         >
           <div class="bg-white/10 backdrop-blur-md rounded-2xl overflow-hidden border border-white/20 hover:border-cyan-400/50 transition-all duration-500 h-full">
-            <!-- Project Image/3D Preview -->
+            <!-- Project Image Preview -->
             <div class="relative h-64 bg-gradient-to-br from-cyan-900 to-blue-900 overflow-hidden">
-              <div 
-                ref="project3d1"
-                class="absolute inset-0 w-full h-full"
-              ></div>
               <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
               <div class="absolute top-4 right-4">
                 <span class="bg-cyan-500 text-white px-3 py-1 rounded-full text-sm font-semibold">Web App</span>
@@ -113,10 +109,6 @@
         >
           <div class="bg-white/10 backdrop-blur-md rounded-2xl overflow-hidden border border-white/20 hover:border-purple-400/50 transition-all duration-500 h-full">
             <div class="relative h-64 bg-gradient-to-br from-purple-900 to-pink-900 overflow-hidden">
-              <div 
-                ref="project3d2"
-                class="absolute inset-0 w-full h-full"
-              ></div>
               <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
               <div class="absolute top-4 right-4">
                 <span class="bg-purple-500 text-white px-3 py-1 rounded-full text-sm font-semibold">Mobile App</span>
@@ -155,10 +147,6 @@
         >
           <div class="bg-white/10 backdrop-blur-md rounded-2xl overflow-hidden border border-white/20 hover:border-green-400/50 transition-all duration-500 h-full">
             <div class="relative h-64 bg-gradient-to-br from-green-900 to-emerald-900 overflow-hidden">
-              <div 
-                ref="project3d3"
-                class="absolute inset-0 w-full h-full"
-              ></div>
               <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
               <div class="absolute top-4 right-4">
                 <span class="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-semibold">AI Solution</span>
@@ -197,10 +185,6 @@
         >
           <div class="bg-white/10 backdrop-blur-md rounded-2xl overflow-hidden border border-white/20 hover:border-orange-400/50 transition-all duration-500 h-full">
             <div class="relative h-64 bg-gradient-to-br from-orange-900 to-red-900 overflow-hidden">
-              <div 
-                ref="project3d4"
-                class="absolute inset-0 w-full h-full"
-              ></div>
               <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
               <div class="absolute top-4 right-4">
                 <span class="bg-orange-500 text-white px-3 py-1 rounded-full text-sm font-semibold">Cloud</span>
@@ -239,10 +223,6 @@
         >
           <div class="bg-white/10 backdrop-blur-md rounded-2xl overflow-hidden border border-white/20 hover:border-yellow-400/50 transition-all duration-500 h-full">
             <div class="relative h-64 bg-gradient-to-br from-yellow-900 to-orange-900 overflow-hidden">
-              <div 
-                ref="project3d5"
-                class="absolute inset-0 w-full h-full"
-              ></div>
               <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
               <div class="absolute top-4 right-4">
                 <span class="bg-yellow-500 text-white px-3 py-1 rounded-full text-sm font-semibold">SaaS</span>
@@ -281,10 +261,6 @@
         >
           <div class="bg-white/10 backdrop-blur-md rounded-2xl overflow-hidden border border-white/20 hover:border-red-400/50 transition-all duration-500 h-full">
             <div class="relative h-64 bg-gradient-to-br from-red-900 to-pink-900 overflow-hidden">
-              <div 
-                ref="project3d6"
-                class="absolute inset-0 w-full h-full"
-              ></div>
               <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
               <div class="absolute top-4 right-4">
                 <span class="bg-red-500 text-white px-3 py-1 rounded-full text-sm font-semibold">Security</span>
@@ -330,7 +306,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, reactive } from 'vue'
+import { ref, onMounted } from 'vue'
 
 const threeContainer = ref(null)
 const sectionTitle = ref(null)
@@ -341,12 +317,6 @@ const project3 = ref(null)
 const project4 = ref(null)
 const project5 = ref(null)
 const project6 = ref(null)
-const project3d1 = ref(null)
-const project3d2 = ref(null)
-const project3d3 = ref(null)
-const project3d4 = ref(null)
-const project3d5 = ref(null)
-const project3d6 = ref(null)
 const viewAllButton = ref(null)
 
 const categories = ['All', 'Web Development', 'Mobile Development', 'AI & Machine Learning', 'Cloud Solutions', 'Cybersecurity']
@@ -410,73 +380,6 @@ const initBackgroundThreeJS = () => {
   animate()
 }
 
-const initProject3D = (container, color1, color2) => {
-  if (!window.THREE || !container) return
-
-  const scene = new THREE.Scene()
-  const camera = new THREE.PerspectiveCamera(75, 1, 0.1, 1000)
-  const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true })
-  
-  renderer.setSize(container.offsetWidth, container.offsetHeight)
-  renderer.setClearColor(0x000000, 0)
-  container.appendChild(renderer.domElement)
-  
-  // Create 3D elements
-  const geometry = new THREE.TorusGeometry(0.5, 0.2, 16, 100)
-  const material = new THREE.MeshLambertMaterial({
-    color: new THREE.Color().setHex(color1),
-    transparent: true,
-    opacity: 0.8
-  })
-  
-  const torus = new THREE.Mesh(geometry, material)
-  scene.add(torus)
-  
-  // Add particles
-  const particleGeometry = new THREE.BufferGeometry()
-  const particleCount = 50
-  const positions = new Float32Array(particleCount * 3)
-  
-  for (let i = 0; i < particleCount * 3; i++) {
-    positions[i] = (Math.random() - 0.5) * 2
-  }
-  
-  particleGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3))
-  
-  const particleMaterial = new THREE.PointsMaterial({
-    color: new THREE.Color().setHex(color2),
-    size: 0.02,
-    transparent: true,
-    opacity: 0.6
-  })
-  
-  const particles = new THREE.Points(particleGeometry, particleMaterial)
-  scene.add(particles)
-  
-  // Add lighting
-  const ambientLight = new THREE.AmbientLight(0x404040, 0.6)
-  scene.add(ambientLight)
-  
-  const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8)
-  directionalLight.position.set(1, 1, 1)
-  scene.add(directionalLight)
-  
-  camera.position.z = 3
-  
-  // Animation loop
-  const animate = () => {
-    requestAnimationFrame(animate)
-    
-    torus.rotation.x += 0.01
-    torus.rotation.y += 0.01
-    particles.rotation.x += 0.005
-    particles.rotation.y += 0.005
-    
-    renderer.render(scene, camera)
-  }
-  
-  animate()
-}
 
 const filterProjects = (category) => {
   activeCategory.value = category
@@ -559,15 +462,6 @@ onMounted(() => {
     if (window.THREE) {
       initBackgroundThreeJS()
       
-      // Initialize project 3D elements
-      setTimeout(() => {
-        if (project3d1.value) initProject3D(project3d1.value, 0x00ffff, 0x0080ff)
-        if (project3d2.value) initProject3D(project3d2.value, 0xff00ff, 0xff0080)
-        if (project3d3.value) initProject3D(project3d3.value, 0x00ff00, 0x80ff00)
-        if (project3d4.value) initProject3D(project3d4.value, 0xff8000, 0xff4000)
-        if (project3d5.value) initProject3D(project3d5.value, 0xffff00, 0xff8000)
-        if (project3d6.value) initProject3D(project3d6.value, 0xff0000, 0xff0080)
-      }, 500)
     } else {
       setTimeout(checkThreeJS, 100)
     }
