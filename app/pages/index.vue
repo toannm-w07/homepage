@@ -13,11 +13,8 @@
     <!-- Accessibility Enhancer -->
     <AccessibilityEnhancer />
 
-    <!-- Scroll Animations -->
-    <ScrollAnimations />
-
-    <!-- Optimized Scroll Animations with GSAP -->
-    <!-- <OptimizedScrollAnimations /> -->
+    <!-- High Performance Scroll Animations -->
+    <HighPerformanceScrollAnimations />
 
     <!-- Hero Section -->
     <header
@@ -84,7 +81,7 @@ import AccessibilityEnhancer from "../components/commons/AccessibilityEnhancer.v
 import Footer from "../components/commons/Footer.vue";
 import LoadingScreen from "../components/commons/LoadingScreen.vue";
 import PerformanceOptimizer from "../components/commons/PerformanceOptimizer.vue";
-import ScrollAnimations from "../components/commons/ScrollAnimations.vue";
+import HighPerformanceScrollAnimations from "../components/commons/HighPerformanceScrollAnimations.vue";
 import AboutSection from "../components/features/AboutSection.vue";
 import ContactSection from "../components/features/ContactSection.vue";
 import HeroSection from "../components/features/HeroSection.vue";
